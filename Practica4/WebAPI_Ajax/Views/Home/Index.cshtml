@@ -1,26 +1,80 @@
-﻿<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="aspnetTitle">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>ASP.NET Web API is a framework that makes it easy to build HTTP services that reach
-            a broad range of clients, including browsers and mobile devices. ASP.NET Web API
-            is an ideal platform for building RESTful applications on the .NET Framework.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301870">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301871">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301872">Learn more &raquo;</a></p>
-        </section>>
+@{
+    ViewBag.Title = "Centro de Entretenimiento";
+}
+
+<div class="jumbotron">
+    <h1 class="display-4">Bienvenido al Centro de Entretenimiento!</h1>
+    <p class="lead">Disfruta de chistes, datos curiosos y adivinanzas. Todo generado dinamicamente desde nuestra Web API.</p>
+    <hr class="my-4">
+    <p>Haz clic en los botones para obtener contenido aleatorio y divertirte un rato.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h3 class="card-title mb-0">Chistes</h3>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Riete con nuestros chistes! Cada vez que presiones el boton obtendras un chiste diferente.</p>
+                <div id="chiste-content" class="alert alert-light" style="display:none;">
+                    <p id="chiste-text"></p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button id="btn-chiste" class="btn btn-primary btn-block">Obtener Chiste</button>
+            </div>
+        </div>
     </div>
-</main>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h3 class="card-title mb-0">Datos Curiosos</h3>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Aprende algo nuevo con nuestros datos curiosos e interesantes.</p>
+                <div id="dato-content" class="alert alert-light" style="display:none;">
+                    <p id="dato-text"></p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button id="btn-dato" class="btn btn-success btn-block">Obtener Dato</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="card-title mb-0">Adivinanzas</h3>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Pon a prueba tu mente con nuestras adivinanzas.</p>
+                <div id="adivinanza-content" style="display:none;">
+                    <div class="alert alert-light">
+                        <p id="adivinanza-text"></p>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="respuesta-input" class="form-control" placeholder="Tu respuesta...">
+                        <input type="hidden" id="adivinanza-id">
+                    </div>
+                    <button id="btn-verificar" class="btn btn-warning btn-sm mt-2">Verificar Respuesta</button>
+                </div>
+                <div id="resultado-content" class="mt-3" style="display:none;"></div>
+            </div>
+            <div class="card-footer">
+                <button id="btn-adivinanza" class="btn btn-warning btn-block">Nueva Adivinanza</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h4 class="alert-heading">Informacion</h4>
+            <p class="mb-0">Esta aplicacion consume una Web API desarrollada en ASP.NET que proporciona contenido de entretenimiento de forma dinamica usando AJAX.</p>
+        </div>
+    </div>
+</div>
